@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#dfe3e7",
+              "on-tertiary-fixed-variant": "#7d2d00",
+              "on-secondary-fixed-variant": "#31447b",
+              "tertiary-fixed-dim": "#ffb596",
+              "on-tertiary-container": "#ffede6",
+              "on-surface": "#171c1f",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d6dade",
+              "primary-fixed": "#dbe1ff",
+              "secondary-fixed-dim": "#b4c5ff",
+              "primary-container": "#2563eb",
+              "inverse-on-surface": "#edf1f5",
+              "secondary-container": "#acbfff",
+              "primary-fixed-dim": "#b4c5ff",
+              "outline-variant": "#c3c6d7",
+              "secondary-fixed": "#dbe1ff",
+              "on-primary-fixed": "#00174b",
+              "on-surface-variant": "#434655",
+              "on-background": "#171c1f",
+              "on-secondary-container": "#394c84",
+              "inverse-surface": "#2c3134",
+              "surface-container-low": "#f0f4f8",
+              "on-error": "#ffffff",
+              "tertiary-container": "#bc4800",
+              "inverse-primary": "#b4c5ff",
+              "on-primary-container": "#eeefff",
+              "surface-bright": "#f6fafe",
+              "on-primary": "#ffffff",
+              "surface-container-high": "#e4e9ed",
+              "primary": "#004ac6",
+              "surface-container-highest": "#dfe3e7",
+              "on-primary-fixed-variant": "#003ea8",
+              "tertiary-fixed": "#ffdbcd",
+              "on-secondary-fixed": "#00174b",
+              "error": "#ba1a1a",
+              "background": "#f6fafe",
+              "surface": "#f6fafe",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#360f00",
+              "outline": "#737686",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#943700",
+              "secondary": "#495c95",
+              "surface-container": "#eaeef2",
+              "surface-tint": "#0053db"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopNavBar (Guest Version for Checkout Context) -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-xl shadow-blue-900/5">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-black text-slate-900 dark:text-white italic tracking-tight" href="#">StepUp</a>
+<div class="hidden md:flex items-center gap-6">
+<span class="text-slate-600 dark:text-slate-400 font-medium">Sản phẩm</span>
+<span class="text-slate-600 dark:text-slate-400 font-medium">Bộ sưu tập</span>
+<span class="text-slate-600 dark:text-slate-400 font-medium">Khuyến mãi</span>
+</div>
+</div>
+<div class="flex-1 max-w-md mx-8 hidden lg:block">
+<div class="relative group">
+<input class="w-full bg-surface-container-high border-none rounded-xl px-4 py-2 focus:bg-surface-container-lowest focus:ring-0 transition-all" placeholder="Tìm kiếm giày..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-outline" data-icon="search">search</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-2xl text-slate-700" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-primary text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+</div>
+<span class="material-symbols-outlined text-2xl text-slate-700 cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="pt-28 pb-20 px-6 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-8">
+<!-- Left Column: Shipping Info (60%) -->
+<div class="lg:col-span-6 space-y-6">
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-blue-900/5">
+<h2 class="text-2xl font-bold tracking-tight mb-8">Thông tin giao hàng</h2>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-semibold uppercase tracking-widest text-outline">Họ và tên</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg px-4 py-3 focus:bg-surface-container-lowest focus:ring-0 focus:border-b-2 focus:border-primary transition-all" type="text" value="Nguyễn Văn A"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-semibold uppercase tracking-widest text-outline">Số điện thoại</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg px-4 py-3 focus:bg-surface-container-lowest focus:ring-0 focus:border-b-2 focus:border-primary transition-all" type="tel" value="0901234567"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-semibold uppercase tracking-widest text-outline">Địa chỉ</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg px-4 py-3 focus:bg-surface-container-lowest focus:ring-0 focus:border-b-2 focus:border-primary transition-all" type="text" value="123 Nguyễn Trãi, Quận 1, TP.HCM"/>
+</div>
+<div class="pt-6">
+<h3 class="text-lg font-bold mb-4">Phương thức thanh toán</h3>
+<div class="grid grid-cols-1 gap-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest border-2 border-primary rounded-xl cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="local_shipping">local_shipping</span>
+</div>
+<div>
+<p class="font-bold">Thanh toán khi nhận hàng (COD)</p>
+<p class="text-xs text-on-surface-variant">Thanh toán bằng tiền mặt khi shipper giao hàng</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low border border-transparent rounded-xl cursor-not-allowed opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="font-bold">Ví điện tử MoMo / ZaloPay</p>
+<p class="text-xs text-on-surface-variant">Sắp ra mắt</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-lg shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-8" type="submit">
+                            Xác nhận đặt hàng
+                            <span class="material-symbols-outlined" data-icon="check">check</span>
+</button>
+</form>
+</section>
+</div>
+<!-- Right Column: Order Summary (40%) -->
+<aside class="lg:col-span-4">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-blue-900/5 sticky top-28">
+<h2 class="text-xl font-bold tracking-tight mb-6">Đơn hàng của bạn</h2>
+<div class="space-y-6 mb-8">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 bg-surface-container-high rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Red Nike sport shoe for running" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgkw10b5YoT_ZppozdGDa3GhWilTHgPiBM-Gj5lcSxWgBM70dDfCizAepqp5il7K3DMUbFXesluLiGCJsIfH0phStsJa-4WTcJ5kRlnFeldECXXW3FDv8uzeUIQGZqfzH2zNQjlStw3T4fZ_S8zcBKOMBhOnltgfv47qhukfquRjNdMyvZZGjcMh3SXwZBoUTYVtb2OpkJRClf62tvqsw5DU6KqpbQs8XHa-bww7zbfSqkMFSJZp6Snbn9Uh0viGogA-4baWae"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-sm leading-tight">Nike Air Max Velocity</h4>
+<p class="text-xs text-on-surface-variant mt-1 uppercase tracking-tighter">Size: 42 • SL: 1</p>
+</div>
+<p class="font-bold text-primary">2.450.000₫</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 bg-surface-container-high rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Yellow and black athletic trainer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY-LUhRqIrA_8XfG_Iy5F4HLDSzag58AwKmFv4OJhKLf6WtHM2JySyKsfKjGO8tuLO-9w0wN1aH1OFGQR8x4bpCHEwSS78O4lKxQJ2xSUEW9JqtxTrFJfaoiVwZbsJQfTwbeASqJq8x8KFILSwDvuFc7PDOGT2gTlJsIPts84Z6zt7m1s62Z1CsIE2LlvSbhJdQzYXiC9wMQOHYo1pvn8q2egdn6mB0h7RLza1tMuicVXsQpSVI6xTeMjIwpzRnoBzvLFRDUx4"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-sm leading-tight">Adidas Ultra Boost Neon</h4>
+<p class="text-xs text-on-surface-variant mt-1 uppercase tracking-tighter">Size: 41 • SL: 1</p>
+</div>
+<p class="font-bold text-primary">3.100.000₫</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 bg-surface-container-high rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Classic white converse sneaker" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdvusSm-YTwnOU2l98t7mhlhpIAy6PiAafbn26ASb0pwL1i-5akUxJeeNEQTEcVGzkXs6AVuoIUpL2hzoAcgucpwsa_jkg2DBizeeoLOW_UJEf1q2zQAspo7xUZIQpfBR9Ij6WmFm6HAlM-kxz1zKPa_HxBawTkVOZ4s5xVx0Pi7n8VnzneMRa5SJQE31Z-V2nnPBu-UkA_HuSNFxbgM78q8niJXLguTTyyA5Bq0r_EXuee7XBdetdaZfMATUb0asrp4hHjpJW"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<h4 class="font-bold text-sm leading-tight">StepUp Classic White</h4>
+<p class="text-xs text-on-surface-variant mt-1 uppercase tracking-tighter">Size: 40 • SL: 1</p>
+</div>
+<p class="font-bold text-primary">850.000₫</p>
+</div>
+</div>
+</div>
+<div class="border-t border-surface-container-high pt-6 space-y-4">
+<div class="flex justify-between items-center text-sm text-on-surface-variant">
+<span>Tạm tính</span>
+<span>6.400.000₫</span>
+</div>
+<div class="flex justify-between items-center text-sm text-on-surface-variant">
+<span>Phí vận chuyển</span>
+<span>Miễn phí</span>
+</div>
+<div class="flex justify-between items-center pt-4 border-t border-surface-container-high">
+<span class="text-lg font-bold">Tổng cộng</span>
+<span class="text-2xl font-black text-primary tracking-tight">6.400.000₫</span>
+</div>
+</div>
+<div class="mt-8 p-4 bg-surface-container-low rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="verified_user">verified_user</span>
+<p class="text-[11px] leading-relaxed text-on-surface-variant">
+                            Mọi thanh toán của bạn đều được bảo mật. Chúng tôi cam kết bảo vệ dữ liệu cá nhân theo quy định mới nhất của Bộ Công Thương.
+                        </p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full border-t border-slate-200 dark:border-slate-800">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-12 py-16 w-full max-w-7xl mx-auto">
+<div class="space-y-4">
+<p class="text-xs uppercase tracking-widest font-semibold text-slate-500">Thông tin cửa hàng</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">© 2024 StepUp Store. Bản quyền thuộc về The Kinetic Curator.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 justify-start md:justify-end">
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Chính sách bảo mật</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Điều khoản dịch vụ</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Liên hệ</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Hệ thống cửa hàng</a>
+</div>
+</div>
+</footer>
+</body></html>

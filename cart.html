@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Giỏ hàng - StepUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#dfe3e7",
+              "on-tertiary-fixed-variant": "#7d2d00",
+              "on-secondary-fixed-variant": "#31447b",
+              "tertiary-fixed-dim": "#ffb596",
+              "on-tertiary-container": "#ffede6",
+              "on-surface": "#171c1f",
+              "on-secondary": "#ffffff",
+              "surface-dim": "#d6dade",
+              "primary-fixed": "#dbe1ff",
+              "secondary-fixed-dim": "#b4c5ff",
+              "primary-container": "#2563eb",
+              "inverse-on-surface": "#edf1f5",
+              "secondary-container": "#acbfff",
+              "primary-fixed-dim": "#b4c5ff",
+              "outline-variant": "#c3c6d7",
+              "secondary-fixed": "#dbe1ff",
+              "on-primary-fixed": "#00174b",
+              "on-surface-variant": "#434655",
+              "on-background": "#171c1f",
+              "on-secondary-container": "#394c84",
+              "inverse-surface": "#2c3134",
+              "surface-container-low": "#f0f4f8",
+              "on-error": "#ffffff",
+              "tertiary-container": "#bc4800",
+              "inverse-primary": "#b4c5ff",
+              "on-primary-container": "#eeefff",
+              "surface-bright": "#f6fafe",
+              "on-primary": "#ffffff",
+              "surface-container-high": "#e4e9ed",
+              "primary": "#004ac6",
+              "surface-container-highest": "#dfe3e7",
+              "on-primary-fixed-variant": "#003ea8",
+              "tertiary-fixed": "#ffdbcd",
+              "on-secondary-fixed": "#00174b",
+              "error": "#ba1a1a",
+              "background": "#f6fafe",
+              "surface": "#f6fafe",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#360f00",
+              "outline": "#737686",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#943700",
+              "secondary": "#495c95",
+              "surface-container": "#eaeef2",
+              "surface-tint": "#0053db"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 sticky bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm shadow-blue-900/5 transition-all duration-300">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="text-2xl font-black text-slate-900 dark:text-white italic tracking-tight" href="#">👟 StepUp</a>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all duration-300" href="#">Sản phẩm</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all duration-300" href="#">Bộ sưu tập</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all duration-300" href="#">Khuyến mãi</a>
+</div>
+</div>
+<div class="flex-1 max-w-md mx-8">
+<div class="relative group">
+<input class="w-full bg-surface-container-high border-none rounded-lg py-2 px-4 pl-10 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all" placeholder="Tìm kiếm sản phẩm..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant">search</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="relative cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute -top-2 -right-2 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full ring-2 ring-white">3</span>
+</div>
+<span class="material-symbols-outlined text-slate-600 hover:text-blue-500 cursor-pointer transition-all" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-12 mt-4">
+<h1 class="text-3xl font-extrabold tracking-tight mb-8 text-on-surface">Giỏ hàng của tôi <span class="text-on-surface-variant font-medium text-xl ml-2">(3 sản phẩm)</span></h1>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Cart Items -->
+<div class="lg:col-span-8 space-y-4">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 flex gap-6 items-center shadow-sm hover:shadow-md transition-shadow">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Nike Air Max 270 màu đỏ" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDqUBjYENnOpmXow2S5zUj91olhGLagqcL1ogkmJaepEJqgfv8V4uXGaTP0xBtUBKVr_EY_nxUlzANYw2rXY9C2pjwa1EPTpvIN4xwgjxdTSrZECB-_pfJtt9H2BJoy1p3kDUhuyNk2YDAfHDUTEnDdBXxI4CbB4ydgyyl-8p6BfG-WvN1WoBq8KjRmRLrgf5sMRTiGjEs_PGNQ7uYW6QKFS_Y2f40XQqF39Q0xOUn5tE6VpFDxtq8nx4bIlkjqf5sq7bL3Rom"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Nike Air Max 270</h3>
+<p class="text-sm text-on-surface-variant mt-1">Size: <span class="font-semibold text-on-surface">40</span></p>
+</div>
+<button class="text-error hover:bg-error-container/20 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="flex items-center bg-surface-container-high rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-lowest rounded-md transition-colors"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="w-10 text-center font-bold text-sm">1</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-lowest rounded-md transition-colors"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<span class="text-primary font-bold text-lg">2.500.000đ</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 flex gap-6 items-center shadow-sm hover:shadow-md transition-shadow">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Adidas Stan Smith màu trắng" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHGPsuDpGyipRi6srhSCctWS-ZHCuyI1eaTKP0Cc0BzMmKMSiiUTUtUbYCy_jdXam5Wo9p1my9q0eESjE0JiydjEfVakzNYvXgOKEJF51qYFKYWqk-_Q3jU5tC_NOSl35gEXv8_Ns40TwOVdi7QbZzAvmBt7rmnbPK8h1JS4jwWVLjvGotm84fH1QlF12BLiNtR5dtu7CukVayDRVPuDPqQdIfSmQuOyzUdLJWJ0e_Y5UzdURWegFA8S44oJDgtVLVwFlOSUP-"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Adidas Stan Smith</h3>
+<p class="text-sm text-on-surface-variant mt-1">Size: <span class="font-semibold text-on-surface">42</span></p>
+</div>
+<button class="text-error hover:bg-error-container/20 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="flex items-center bg-surface-container-high rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-lowest rounded-md transition-colors"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="w-10 text-center font-bold text-sm">1</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-lowest rounded-md transition-colors"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<span class="text-primary font-bold text-lg">1.500.000đ</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 flex gap-6 items-center shadow-sm hover:shadow-md transition-shadow">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Vans Old Skool classic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBPp6czVoyEdVfmEj47bud7idjiwwdcaoUFTtMujOH0TAVHrdp2gbLTQSkn0kl1_dfEhEIFgKh4TE2C7yCXKbfUp74zA_RLchWT_TzTF08ilS0gInHkHYSHPEKXedti4t5QcRPKXmE9d4Ekh5mGQGbq1LchrfP64_AeHq_DUztw-rjwBpu5bo8AO_KOyOlfOUBJtCadqRuTFkmAUN8XxTJOzDY1exp6qDJjVx3q2yw6kjvgTf2tcy4_YCQf0g49BGNv6yr06OZ"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Vans Old Skool</h3>
+<p class="text-sm text-on-surface-variant mt-1">Size: <span class="font-semibold text-on-surface">39</span></p>
+</div>
+<button class="text-error hover:bg-error-container/20 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="flex items-center bg-surface-container-high rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-lowest rounded-md transition-colors"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="w-10 text-center font-bold text-sm">1</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-lowest rounded-md transition-colors"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+<span class="text-primary font-bold text-lg">1.000.000đ</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary -->
+<aside class="lg:col-span-4 sticky top-28">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-xl shadow-blue-900/5">
+<h2 class="text-xl font-bold text-on-surface mb-6">Tóm tắt đơn hàng</h2>
+<div class="space-y-4 mb-6">
+<div class="flex justify-between text-on-surface-variant">
+<span>Tạm tính</span>
+<span class="font-medium text-on-surface">5.000.000đ</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Phí vận chuyển</span>
+<span class="text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded text-sm">Miễn phí 🎉</span>
+</div>
+<div class="border-t border-surface-container-high pt-4 flex justify-between items-end">
+<span class="text-on-surface font-bold text-lg">Tổng cộng</span>
+<span class="text-primary font-black text-2xl leading-none">5.000.000đ</span>
+</div>
+</div>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/20 hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        Tiến hành đặt hàng
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<div class="mt-6 p-4 bg-surface-container-low rounded-lg flex gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="verified">verified</span>
+<p class="text-xs text-on-surface-variant leading-relaxed">Đảm bảo hàng chính hãng 100% và chính sách đổi trả trong vòng 30 ngày dễ dàng.</p>
+</div>
+</div>
+<div class="mt-4 px-2">
+<a class="text-primary text-sm font-semibold flex items-center gap-1 hover:underline" href="#">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+                        Tiếp tục mua sắm
+                    </a>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 mt-20">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 px-12 py-16 w-full max-w-7xl mx-auto">
+<div class="space-y-4">
+<h4 class="text-blue-700 dark:text-blue-400 text-xs uppercase tracking-widest font-semibold">StepUp Store</h4>
+<p class="text-slate-500 text-sm max-w-sm">Nền tảng thương mại điện tử chuyên cung cấp các dòng giày sneaker cao cấp và phụ kiện thời trang chính hãng.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Chính sách bảo mật</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Điều khoản dịch vụ</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Liên hệ</a>
+<a class="text-xs uppercase tracking-widest font-semibold text-slate-500 hover:text-blue-500 transition-all underline decoration-2 underline-offset-4" href="#">Hệ thống cửa hàng</a>
+</div>
+</div>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-800 py-6 text-center">
+<p class="text-slate-400 text-[10px] uppercase tracking-[0.2em]">© 2024 StepUp Store. Bản quyền thuộc về The Kinetic Curator.</p>
+</div>
+</footer>
+</body></html>
